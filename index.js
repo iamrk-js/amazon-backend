@@ -19,7 +19,10 @@ const wishlistsRouter = require('./routes/wishlists');
 const app = express();
 app.use(helmet());
 app.use(morgan('dev'));
-app.use(cors());
+// app.use(cors({
+//   origin : ['http://localhost:4200','http://127.0.0.1:5500']
+// }));
+app.use(cors())
 app.use(express.json());
 
 (async () => {
@@ -30,7 +33,7 @@ app.use(express.json());
     app.use('/api/carts', cartsRouter);
     app.use('/api/wallets', walletsRouter);
     app.use('/api/addresses', addressesRouter);
-    app.use('/api/users', usersRouter);
+    app.use('/api/users', usersRouter); 
     app.use('/api/wishlists', wishlistsRouter);
     const PORT = process.env.PORT || 3000;
     app.listen(3000, () => console.log(`Server listening on ${PORT}`));
